@@ -1,0 +1,56 @@
+# MetaTerrain HCC reproduction package - path configuration (template).
+#
+# Copy this file to config/paths.yaml and point every entry at the local copy
+# of the data.  Relative paths are resolved against the directory that holds
+# this YAML file; absolute paths are also accepted.  Nothing here is uploaded
+# and no data file is distributed with the repository.
+#
+# The repository ships code only.  Inputs 1-12 are study data and intermediate
+# tables that must be obtained or regenerated locally (see REPRODUCE.md and
+# DATA_DICTIONARY.md for the required columns and provenance).
+
+work_dir: ../work          # every generated table, cache array and figure
+
+inputs:
+  # ---- single-cell reference and gene sets ---------------------------------
+  scrna_atlas: ../inputs/atlas_integrated.h5ad
+  gene_sets: ../inputs/METABOLIC_GENE_SETS_v2.tsv
+
+  # ---- Visium + CODEX intermediate tables ----------------------------------
+  visium_spots: ../inputs/visium_spots.tsv
+  marker_spots: ../inputs/marker_spots.tsv
+  legacy_terrain_tiles: ../inputs/terrain_tiles_v53.parquet
+  p1a03_features: ../inputs/P1A03_SPOT_PROTEIN_FEATURES.tsv.gz
+  visium_h5ad: ../inputs/visium_all.h5ad
+  diagnostics_json: ../inputs/03_diagnostics_summary.json
+  # Extracted Zenodo record 19123188 (metadata.csv, Visium-ST.zip, CODEX-MIF.zip).
+  zenodo_root: ../inputs/Zenodo_19123188
+
+  # ---- private Xenium sections --------------------------------------------
+  # Tab-separated manifest with columns: sample_key, display_label, h5ad, group.
+  # h5ad paths may be relative to the manifest file.  Keep this file local.
+  xenium_manifest: ../inputs/xenium_manifest.tsv
+
+  # ---- public external cohorts --------------------------------------------
+  # Directory with matrix/cell_feature_matrix1..8.h5 and cells/cells1..8.parquet.gz
+  gse332850_dir: ../inputs/GSE332850
+  # Directory produced by the SpatialMETA archive (paired ST + MALDI-MSI).
+  st_sm_dir: ../inputs/SpatialMETA
+  # Archive root that contains benchmark_processed_data/processed_OVCA.h5ad
+  # and preprocessed_PRAD.h5ad (SpatialFusion).
+  pancancer_dir: ../inputs/SpatialFusion
+
+  # ---- clinical workbooks (never redistributed) ---------------------------
+  clinical_mash: ../inputs/clinical_mash.xlsx
+  clinical_nonmash: ../inputs/clinical_nonmash.xlsx
+
+  # ---- TCGA-LIHC cache (cBioPortal JSON responses) ------------------------
+  tcga_cache: ../inputs/tcga_cache
+
+params:
+  # Median mac_c3 cut-point used by step11 for the REMARK survival audit.
+  mac_c3_cutoff: 0.1447
+  # Neighbourhood size for the spatial unmixing identity.
+  knn: 20
+  # Random seed used by the permutation and bootstrap procedures.
+  seed: 20261214
